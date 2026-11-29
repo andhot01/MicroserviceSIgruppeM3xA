@@ -171,3 +171,12 @@ The Notif service acts as the saga orchestrator, coordinating transactions and c
 
 ## Logging Sidecar
 The Sidecar Pattern has been implemented using Fluentd to separate log collection and forwarding from the Notif Service's business logic.
+
+## GraphQL
+A GrahQL presentational layer has been added using HotChocolate to provide an alternative to the existing REST API. This allows frontend clients to request only the data they need while reusing the existing business logic.
+GraphQL presentational layer consists of 3 layers: NotificationQuery.cs - handles queries for retrieving notifs, NotificationMutation.cs - handles creating, marking as read and deleting notifs, NotificationMapper.cs - maps notif domainentities to DTOs.
+
+Both the REST API and GraphQL API reuse INotificationService, ensuring that business logc is not duplicated.
+
+### Authorization
+The GraphQL presentation layer follows the existing REST API authorization rules. All operations require authentication, while creating notifs requires the internal-service role.

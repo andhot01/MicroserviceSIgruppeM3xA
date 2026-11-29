@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using src.Infrastructure;
 using src.Application.Sagas;
+using src.GraphQL;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,6 +42,7 @@ builder.Services.AddMessaging(builder.Configuration);
 
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
+builder.Services.AddGraphQLServer().AddAuthorization().AddQueryType<NotificationQuery>().AddMutationType<NotificationMutation>();
 
 
 builder.Services.AddSingleton<INotificationRepository, NotificationRepository>();
@@ -66,5 +68,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGraphQL();
 
 app.Run();
