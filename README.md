@@ -167,3 +167,7 @@ The complete test tables are in the docs file.
 ## Saga Pattern
 Implemented an orchestration-based Saga pattern for the scenario where a workspace is deleted by its last admin.
 The Notif service acts as the saga orchestrator, coordinating transactions and compensating transactions across multiple microservices thorugh RabitMQ and the exisitng MessageClient.
+
+
+## Logging Sidecar
+The Sidecar Pattern has been implemented using Fluentd to separate log collection and forwarding from the Notif Service's business logic.

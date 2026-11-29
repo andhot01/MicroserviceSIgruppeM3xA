@@ -25,8 +25,27 @@ services:
       RABBITMQ_HOST: rabbitmq
       VAULT_ADDR: http://vault:8200
       VAULT_TOKEN: ${VAULT_TOKEN}
+    logging:
+      driver: "json-file"
     networks: [bizcord-internal]
-        
+
+  fluentd:
+    image: fluent/fluentd:v1.18-debian-1
+    container_name: fluentd
+    user: root
+    volumes:
+      - ./fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro
+      - /var/lib/docker/containers:/fluentd/log/containers:ro
+      - fluentd-positions:/fluentd/positions
+    environment:
+      FLUENTD_CONF: fluent.conf
+    logging:
+      driver: "local"
+    networks: [bizcord-internal]
+
 networks:
   bizcord-internal:
     external: true
+
+volumes:
+  fluentd-positions:
