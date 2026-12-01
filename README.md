@@ -180,3 +180,8 @@ Both the REST API and GraphQL API reuse INotificationService, ensuring that busi
 
 ### Authorization
 The GraphQL presentation layer follows the existing REST API authorization rules. All operations require authentication, while creating notifs requires the internal-service role.
+
+
+
+# Compulsory Asignment 2:
+[Hand-in docs](docs/compulsory-assignment2-handin-docs.md)
